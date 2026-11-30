@@ -1,0 +1,75 @@
+{% extends "onlinecourse/base.html" %}
+
+{% block title %}Exam results - {{ course.name }}{% endblock %}
+
+{% block content %}
+<header class="mb-4">
+    <p class="text-uppercase text-muted small mb-1">{{ course.name }} - Exam completed</p>
+
+    {% if grade > 80 %}
+        <div class="alert alert-success">
+            <h1 class="h3 alert-heading">Congratulations!</h1>
+            <p class="mb-1">You passed the course exam.</p>
+            <p class="mb-0">
+                Score: <strong>{{ grade|floatformat:"-2" }}%</strong>
+                ({{ earned_points }} of {{ total_points }} points)
+            </p>
+        </div>
+    {% else %}
+        <div class="alert alert-danger">
+            <h1 class="h3 alert-heading">Exam not passed</h1>
+            <p class="mb-1">You need more than 80% to pass this exam.</p>
+            <p class="mb-0">
+                Score: <strong>{{ grade|floatformat:"-2" }}%</strong>
+                ({{ earned_points }} of {{ total_points }} points)
+            </p>
+        </div>
+    {% endif %}
+</header>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0">Exam results</h2>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary" href="{% url 'onlinecourse:course_details' course.id %}">
+            Back to course
+        </a>
+        {% if grade <= 80 %}
+            <a class="btn btn-primary" href="{% url 'onlinecourse:course_details' course.id %}">
+                Re-test
+            </a>
+        {% endif %}
+    </div>
+</div>
+
+{% for result in results %}
+    <article class="card mb-3 shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center gap-3">
+            <span>{{ result.question.question_text }}</span>
+            {% if result.is_correct %}
+                <span class="badge text-bg-success">Correct - {{ result.earned }}/{{ result.question.grade }}</span>
+            {% else %}
+                <span class="badge text-bg-danger">Incorrect - {{ result.earned }}/{{ result.question.grade }}</span>
+            {% endif %}
+        </div>
+        <div class="card-body">
+            {% for item in result.choices %}
+                <div class="d-flex justify-content-between align-items-center border-bottom py-2 gap-3">
+                    <span>
+                        {{ item.choice.choice_text }}
+                        {% if item.selected %}
+                            <span class="badge text-bg-primary ms-2">Your selection</span>
+                        {% endif %}
+                        {% if item.choice.is_correct %}
+                            <span class="badge text-bg-success ms-2">Correct answer</span>
+                        {% endif %}
+                    </span>
+                </div>
+            {% endfor %}
+        </div>
+    </article>
+{% empty %}
+    <div class="alert alert-warning">This exam does not contain any question.</div>
+{% endfor %}
+
+<p class="text-muted small">Submission #{{ submission.id }}</p>
+{% endblock %}

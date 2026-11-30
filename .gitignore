@@ -1,0 +1,22 @@
+# Hidden task material (topic, grading notes, guardrails)
+.hidden/
+
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+
+# Virtual environments
+.venv/
+venv/
+
+# Django local output
+/media/
+/staticfiles/
+.env
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
