@@ -60,13 +60,13 @@ Open <http://127.0.0.1:8000/>.
 
 | Deliverable | File |
 |---|---|
-| Models | [`onlinecourse/models.py`](onlinecourse/models.py) |
-| Admin | [`onlinecourse/admin.py`](onlinecourse/admin.py) |
-| Course detail template | [`onlinecourse/templates/onlinecourse/course_details_bootstrap.html`](onlinecourse/templates/onlinecourse/course_details_bootstrap.html) |
-| Views | [`onlinecourse/views.py`](onlinecourse/views.py) |
-| URLs | [`onlinecourse/urls.py`](onlinecourse/urls.py) |
-| Admin site screenshot | [`screenshots/03-admin-site.png`](screenshots/03-admin-site.png) |
-| Successful exam screenshot | [`screenshots/07-final.png`](screenshots/07-final.png) |
+| Models | [models.py](https://github.com/king-kakatsi/django-onlinecourse-exam/blob/main/onlinecourse/models.py) |
+| Admin | [admin.py](https://github.com/king-kakatsi/django-onlinecourse-exam/blob/main/onlinecourse/admin.py) |
+| Course detail template | [course_details_bootstrap.html](https://github.com/king-kakatsi/django-onlinecourse-exam/blob/main/onlinecourse/templates/onlinecourse/course_details_bootstrap.html) |
+| Views | [views.py](https://github.com/king-kakatsi/django-onlinecourse-exam/blob/main/onlinecourse/views.py) |
+| URLs | [urls.py](https://github.com/king-kakatsi/django-onlinecourse-exam/blob/main/onlinecourse/urls.py) |
+| Admin site screenshot | [screenshots/03-admin-site.png](https://github.com/king-kakatsi/django-onlinecourse-exam/blob/main/screenshots/03-admin-site.png) |
+| Successful exam screenshot | [screenshots/07-final.png](https://github.com/king-kakatsi/django-onlinecourse-exam/blob/main/screenshots/07-final.png) |
 
 ### Screenshots
 
